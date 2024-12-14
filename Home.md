@@ -1,6 +1,8 @@
 # API 
 
-```
+This is a simple example of API usage:
+
+```python
 from bulk_chain.infer import iter_content
 
 responses_it = iter_content(
