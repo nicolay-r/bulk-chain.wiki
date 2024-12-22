@@ -1,3 +1,8 @@
+# Contents
+
+* [API](#api)
+
+
 # API 
 
 This is a simple example of API usage:
