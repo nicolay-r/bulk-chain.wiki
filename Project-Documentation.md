@@ -26,7 +26,7 @@ llm = dynamic_init(class_dir=join("."),
                    class_filepath="ext/replicate.py",
                    class_name="Replicate")(api_token="<API-KEY>")
 
-responses_it = iter_content(
+content_it = iter_content(
     # 1. Your iterator of dictionaries
     data_it,
     # 2. Your third-party model implementation.
@@ -34,6 +34,6 @@ responses_it = iter_content(
     # 3. Your schema.              
     schema="ext/schema/default.json")
     
-for data in responses_it:
+for content in content_it:
     # Handle your LLM responses here ...
 ```
