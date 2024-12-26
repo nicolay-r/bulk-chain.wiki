@@ -42,7 +42,7 @@ You can enable batching support via the `support_batching` parameter.
 ```python
 class YourLLM(BaseLM):
 
-    def __init__(self, name=None, **kwargs):
+    def __init__(self, **kwargs):
         super(YourLLM, self).__init__(support_batching=True, **kwargs)
         # Any further initialization.
 ```
