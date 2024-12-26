@@ -8,6 +8,7 @@ A lightweight, no-strings-attached **framework**  for your LLM that allows apply
 # Contents
 
 * [API](#api)
+* [Batching](#batching)
 
 
 # API 
@@ -32,4 +33,16 @@ content_it = iter_content(
     
 for content in content_it:
     # Handle your LLM responses here ...
+```
+
+
+# Batching
+
+You can enable batching support via the `support_batching` parameter.
+```python
+class YourLLM(BaseLM):
+
+    def __init__(self, name=None, **kwargs):
+        super(YourLLM, self).__init__(support_batching=True, **kwargs)
+        # Any further initialization.
 ```
