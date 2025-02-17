@@ -24,7 +24,7 @@ This is a simple example of API usage:
 from bulk_chain.core.utils import dynamic_init
 from bulk_chain.api import iter_content
 
-llm = dynamic_init(class_dir=join("."),
+llm = dynamic_init(class_dir=".",
                    class_filepath="replicate_104.py",
                    class_name="Replicate")(api_token="<API-KEY>")
 
