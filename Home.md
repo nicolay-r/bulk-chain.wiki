@@ -18,14 +18,13 @@ Download this provider:
 wget https://raw.githubusercontent.com/nicolay-r/nlp-thirdgate/refs/heads/master/llm/replicate_104.py
 ```
 
-This is a simple example of API usage:
+This is a simple example of API usage (version `1.0.1`):
 
 ```python
 from bulk_chain.core.utils import dynamic_init
 from bulk_chain.api import iter_content
 
-llm = dynamic_init(class_dir=".",
-                   class_filepath="replicate_104.py",
+llm = dynamic_init(class_filepath="replicate_104.py",
                    class_name="Replicate")(api_token="<API-KEY>")
 
 content_it = iter_content(
