@@ -8,8 +8,6 @@ A lightweight, no-strings-attached **framework**  for your LLM that allows apply
 # Contents
 
 * [API](#api)
-* [Batching](#batching)
-
 
 # API 
 
