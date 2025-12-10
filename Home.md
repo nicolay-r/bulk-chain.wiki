@@ -24,29 +24,20 @@ This is a simple example of API usage (version `1.0.1`):
 from bulk_chain.core.utils import dynamic_init
 from bulk_chain.api import iter_content
 
-llm = dynamic_init(class_filepath="replicate_104.py",
-                   class_name="Replicate")(api_token="<API-KEY>")
-
 content_it = iter_content(
-    # 1. Your iterator of dictionaries
-    data_it,
+    # 1. Your schema.              
+    schema=[
+      {"prompt": "Given customer message: {text}, detect the customer's intent?", "out": "intent" },
+      {"prompt": "Given customer message: {text}, extract relevant entities?", "out": "entities"},
+      {"prompt": "Given intent: {intent} and entities: {entities}, generate a concise response or action recommendation for support agent.", "out": "action"}
+    ],
     # 2. Your third-party model implementation.
-    llm=llm,
-    # 3. Your schema.              
-    schema="ext/schema/default.json")
-    
-for content in content_it:
-    # Handle your LLM responses here ...
-```
-
-
-# Batching
-
-You can enable batching support via the `support_batching` parameter.
-```python
-class YourLLM(BaseLM):
-
-    def __init__(self, **kwargs):
-        super(YourLLM, self).__init__(support_batching=True, **kwargs)
-        # Any further initialization.
+    llm=dynamic_init(class_filepath="replicate_104.py")(
+       api_token="<API-KEY>",
+       model_name="meta/meta-llama-3-70b-instruct"),
+    # 3. Customize your inference and result providing modes: 
+    infer_mode="batch_async", 
+    # 4. Your iterator of dictionaries
+    input_dicts_it=YOUR_DATA_IT,
+)
 ```
