@@ -5,11 +5,7 @@
 
 A lightweight, no-strings-attached **framework**  for your LLM that allows applying [Chain-of-Thought](https://arxiv.org/abs/2201.11903)-alike prompt `schema` (See [related section](#chain-of-thought-schema)) towards a massive textual collections.
 
-# Contents
-
-* [API](#api)
-
-# API 
+# Usage 
 
 Download this provider:
 ```bash
