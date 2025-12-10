@@ -5,14 +5,14 @@
 
 A lightweight, no-strings-attached **framework**  for your LLM that allows applying [Chain-of-Thought](https://arxiv.org/abs/2201.11903)-alike prompt `schema` (See [related section](#chain-of-thought-schema)) towards a massive textual collections.
 
-# Usage 
+# Quick Start 
 
-Download this provider:
+1. Download this provider:
 ```bash
 wget https://raw.githubusercontent.com/nicolay-r/nlp-thirdgate/refs/heads/master/llm/replicate_104.py
 ```
 
-This is a simple example of API usage (version `1.0.1`):
+2. Usage (version `1.2.0`):
 
 ```python
 from bulk_chain.core.utils import dynamic_init
